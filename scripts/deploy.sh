@@ -8,7 +8,7 @@ HOST_PORT="8081"
 # Move to the root directory of the project
 cd "$(dirname "$0")/.." || exit 1
 # Download and apply the latest changes from main
-git pull --ff-only origin main
+git fetch origin main
 # Build the Docker image
 docker build -t "$IMAGE_NAME" .
 # Remove the previous container if it exists
