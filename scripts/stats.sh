@@ -21,10 +21,11 @@ fi
 # Read Apache logs from the container
 LOGS=$(docker logs "$CONTAINER_NAME" 2>/dev/null)
 
-# Check if the container has received visits
 # Check if the container has received HTTP requests
-if ! echo "$LOGS" | grep -q 'HTTP/'; then
-    echo "Aucune visite enregistrée sur le site."
+REQUEST_COUNT=$(echo "$LOGS" | grep -cE '"(GET|POST|HEAD|PUT|DELETE|PATCH|OPTIONS) ' || true)
+
+if [ "$REQUEST_COUNT" -eq 0 ]; then
+    echo "Erreur : aucune requête HTTP enregistrée dans le conteneur $CONTAINER_NAME."
     exit 1
 fi
 # Count total HTTP requests
