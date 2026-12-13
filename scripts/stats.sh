@@ -5,8 +5,7 @@
 set -e
 
 # Docker container name
-CONTAINER_NAME="site"
-
+CONTAINER_NAME="${1:-site}"
 echo "=================================="
 echo "       STATISTIQUES DU SITE"
 echo "=================================="
@@ -23,11 +22,11 @@ fi
 LOGS=$(docker logs "$CONTAINER_NAME" 2>/dev/null)
 
 # Check if the container has received visits
-if [ -z "$LOGS" ]; then
+# Check if the container has received HTTP requests
+if ! echo "$LOGS" | grep -q 'HTTP/'; then
     echo "Aucune visite enregistrée sur le site."
     exit 1
 fi
-
 # Count total HTTP requests
 echo "Nombre total de requêtes :"
 echo "$LOGS" | grep -c 'HTTP/'
@@ -42,4 +41,4 @@ echo "$LOGS" | grep 'HTTP/' | cut -d ' ' -f 1 | sort | uniq -c | sort -rn | head
 
 # Find the most requested page
 echo "Page la plus demandée :"
-echo "$LOGS" | grep 'HTTP/' | cut -d '"' -f 2 | cut -d ' ' -f 2 | sort | uniq -c | sort -rn | head -1
+echo "$LOGS" | grep 'HTTP/' | cut -d '"' -f 2 | cut -d ' ' -f 2 | sort | uniq -c | sort -rn | head -1 || true
