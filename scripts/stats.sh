@@ -34,7 +34,7 @@ echo "$LOGS" | grep -c 'HTTP/'
 
 # Count 404 errors
 echo "Nombre d'erreurs 404 :"
-echo "$LOGS" | grep 'HTTP/' | grep -c '" 404 '
+echo "$LOGS" | grep 'HTTP/' | grep -c '" 404 ' || true
 
 # Find the most active IP address
 echo "Adresse IP la plus active :"
