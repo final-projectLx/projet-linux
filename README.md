@@ -19,4 +19,4 @@ docker run -d --name site -p 8081:80 projet-linux
 
 ### Vérifier le site
 
-Ouvrir http://localhost:8081 dans un navigateur.
+Ouvrir https://final-projectlx.github.io/projet-linux/ dans un navigateur.
