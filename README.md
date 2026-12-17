@@ -1,7 +1,7 @@
 
 # Projet Linux
 
-## Docker
+## Docker Setup and Container Management
 
 Ce projet utilise Docker avec PHP et Apache.
 
