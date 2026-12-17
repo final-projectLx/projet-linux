@@ -82,6 +82,12 @@ cd projet-linux
 ```bash
 docker build -t projet-linux .
 ```
+### 6.2 Configurer le domaine local
+
+Modifier le fichier `/etc/hosts` :
+
+```bash
+sudo nano /etc/hosts
 
 ### 6.3 Lancer le conteneur
 
@@ -210,3 +216,17 @@ Ouvrir https://final-projectlx.github.io/projet-linux/ dans un navigateur.
 Le site du dossier `site/` est publié automatiquement avec GitHub Pages à chaque fusion sur `main`, grâce au workflow `.github/workflows/pages.yml`.
 
 Adresse du site : voir Settings > Pages du dépôt.
+
+## 12. Captures d'écran
+
+### Déploiement réussi
+
+![Déploiement réussi](docs/screenshots/deploy-success.png)
+
+### Statistiques du site
+
+![Statistiques du site](docs/screenshots/stats.png)
+
+### Test du domaine local
+
+![Test du domaine local](docs/screenshots/local-domain.png)
