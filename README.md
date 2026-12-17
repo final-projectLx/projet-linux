@@ -68,7 +68,7 @@ docker --version
 curl --version
 ```
 
-## 6. Docker Deployment and Installation
+## 6. Docker Setup and Container Management
 
 ### 6.1 Cloner le dépôt
 
