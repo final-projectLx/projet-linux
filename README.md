@@ -90,19 +90,29 @@ docker rm -f site 2>/dev/null || true
 docker run -d --name site -p 8081:80 projet-linux
 ```
 
-### 6.4 Vérifier le conteneur
+### 6.4 Vérifier que le conteneur fonctionne
+
+Afficher les conteneurs Docker en cours d'exécution :
 
 ```bash
 docker ps
 ```
 
-### 6.5 Tester le site
+Vérifier que le conteneur `site` apparaît dans la liste avec le statut `Up`.
+
+### 6.5 Tester le serveur web
+
+Vérifier que le serveur Apache répond correctement :
 
 ```bash
 curl -I http://localhost:8081
 ```
 
-Le site est accessible depuis un navigateur à l'adresse :
+Une réponse HTTP `200 OK` indique que le serveur répond correctement.
+
+### 6.6 Accéder au site
+
+Ouvrir un navigateur et accéder à l'adresse suivante :
 
 http://localhost:8081
 
