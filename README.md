@@ -204,3 +204,9 @@ Ce projet nous a permis de mettre en pratique l'administration Linux, la contene
 
 Ouvrir https://final-projectlx.github.io/projet-linux/ dans un navigateur.
 **Projet Linux — Travail collaboratif, administration système et déploiement Docker.**
+
+## Publication en ligne
+
+Le site du dossier `site/` est publié automatiquement avec GitHub Pages à chaque fusion sur `main`, grâce au workflow `.github/workflows/pages.yml`.
+
+Adresse du site : voir Settings > Pages du dépôt.
